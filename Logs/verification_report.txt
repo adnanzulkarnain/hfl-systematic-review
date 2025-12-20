@@ -1,3 +1,0 @@
-Data Verification Report
-========================
-- High improvement (>50%) reported in: A14, A24, B05
