@@ -3,8 +3,7 @@
 Phase 7: Full Synthesis Pipeline (All-in-One)
 Systematic Literature Review on Hierarchical Federated Learning
 
-Author: GitHub Copilot (Assistant)
-Date: December 5, 2025
+
 Purpose: 
     - Load and clean extraction data.
     - Generate comprehensive analysis for RQ1-RQ5.

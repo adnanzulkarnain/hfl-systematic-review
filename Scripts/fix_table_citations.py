@@ -1,8 +1,9 @@
 import re
 import os
 
-bib_path = "/Users/macbook/Library/CloudStorage/GoogleDrive-adnan.zulkarnain@ubhinus.ac.id/My Drive/S3 UM/LOGIC_Blueprint_Files/FINAL/09_Publication/References.bib"
-md_path = "/Users/macbook/Library/CloudStorage/GoogleDrive-adnan.zulkarnain@ubhinus.ac.id/My Drive/S3 UM/LOGIC_Blueprint_Files/FINAL/09_Publication/03_Section_Results.md"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+bib_path = os.path.join(BASE_DIR, "References.bib")
+md_path = os.path.join(BASE_DIR, "03_Section_Results.md")
 
 def parse_bib(path):
     db = {}

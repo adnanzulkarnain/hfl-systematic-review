@@ -2,8 +2,8 @@ import pandas as pd
 import os
 
 # Paths
-BASE_DIR = "/Users/macbook/Library/CloudStorage/GoogleDrive-adnan.zulkarnain@ubhinus.ac.id/My Drive/S3 UM/LOGIC_Blueprint_Files/FINAL"
-CSV_PATH = os.path.join(BASE_DIR, "07_Synthesis/Tables/S5_Master_Extraction_Cleaned.csv")
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CSV_PATH = os.path.join(BASE_DIR, "Data", "S5_Master_Extraction_Cleaned.csv")
 
 def audit_data():
     print("=== DATA AUDIT REPORT ===")
@@ -17,8 +17,7 @@ def audit_data():
     print(f"\n[1] YEAR RANGE CHECK")
     years = df['E04 - Year'].unique()
     print(f"Years present in dataset: {sorted([str(y) for y in years])}")
-    # Abstract claims 2017-2025. If data is only 2022-2025, we need to correct the abstract.
-
+    
     # 2. ARCHITECTURE CHECK
     print(f"\n[2] ARCHITECTURE DISTRIBUTION")
     print(df['Architecture_Category'].value_counts())

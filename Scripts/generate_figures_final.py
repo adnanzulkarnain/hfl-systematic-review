@@ -4,9 +4,9 @@ import seaborn as sns
 import os
 
 # Paths
-BASE_DIR = "/Users/macbook/Library/CloudStorage/GoogleDrive-adnan.zulkarnain@ubhinus.ac.id/My Drive/S3 UM/LOGIC_Blueprint_Files/FINAL"
-TABLES_DIR = os.path.join(BASE_DIR, "07_Synthesis/Tables")
-FIGURES_DIR = os.path.join(BASE_DIR, "07_Synthesis/Figures")
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TABLES_DIR = os.path.join(BASE_DIR, "Data")
+FIGURES_DIR = os.path.join(BASE_DIR, "Figures")
 
 # Ensure Figures directory exists
 os.makedirs(FIGURES_DIR, exist_ok=True)
@@ -19,7 +19,6 @@ def generate_figures():
     plt.rcParams.update({'font.size': 12})
 
     # 1. RQ1: Architecture Distribution (Pie Chart)
-    # Note: Using the CSV if available, else hardcoded for safety based on 96.8%
     try:
         # Create data manually based on validated stats to be safe
         # 3-Tier: 60, 2-Tier: 2

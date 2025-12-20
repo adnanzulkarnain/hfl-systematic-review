@@ -2,8 +2,12 @@ import pandas as pd
 import os
 
 # Paths
-input_csv = "/Users/macbook/Library/CloudStorage/GoogleDrive-adnan.zulkarnain@ubhinus.ac.id/My Drive/S3 UM/LOGIC_Blueprint_Files/FINAL/09_Publication/Phase5_Quality_Assessment_Scores.csv"
-output_dir = "/Users/macbook/Library/CloudStorage/GoogleDrive-adnan.zulkarnain@ubhinus.ac.id/My Drive/S3 UM/LOGIC_Blueprint_Files/FINAL/09_Publication/Supplementary_Materials"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+input_csv = os.path.join(BASE_DIR, "Data", "Phase5_Quality_Assessment_Scores.csv")
+output_dir = os.path.join(BASE_DIR, "Data", "Supplementary_Materials")
+
+if not os.path.exists(output_dir):
+    os.makedirs(output_dir)
 
 # Read the input CSV
 try:

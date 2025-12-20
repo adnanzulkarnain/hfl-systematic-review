@@ -3,9 +3,9 @@ import os
 import re
 
 # Paths
-BASE_DIR = "/Users/macbook/Library/CloudStorage/GoogleDrive-adnan.zulkarnain@ubhinus.ac.id/My Drive/S3 UM/LOGIC_Blueprint_Files/FINAL"
-INPUT_CSV = os.path.join(BASE_DIR, "07_Synthesis/Tables/S5_Master_Extraction_Cleaned.csv")
-OUTPUT_CSV = os.path.join(BASE_DIR, "07_Synthesis/Tables/RQ5_Top_Datasets.csv")
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+INPUT_CSV = os.path.join(BASE_DIR, "Data", "S5_Master_Extraction_Cleaned.csv")
+OUTPUT_CSV = os.path.join(BASE_DIR, "Data", "RQ5_Top_Datasets.csv")
 
 def regenerate_dataset_table():
     print("=== REGENERATING DATASET TABLE (STRICT) ===")

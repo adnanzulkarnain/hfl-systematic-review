@@ -4,10 +4,10 @@ import re
 import numpy as np
 
 # Paths
-BASE_DIR = "/Users/macbook/Library/CloudStorage/GoogleDrive-adnan.zulkarnain@ubhinus.ac.id/My Drive/S3 UM/LOGIC_Blueprint_Files/FINAL"
-INPUT_CSV = os.path.join(BASE_DIR, "07_Synthesis/Tables/S5_Master_Extraction_Cleaned.csv")
-RQ2_CSV = os.path.join(BASE_DIR, "07_Synthesis/Tables/RQ2_Validation_Mechanisms.csv")
-RQ4_CSV = os.path.join(BASE_DIR, "07_Synthesis/Tables/Performance_Improvement_Stats.csv")
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+INPUT_CSV = os.path.join(BASE_DIR, "Data", "S5_Master_Extraction_Cleaned.csv")
+RQ2_CSV = os.path.join(BASE_DIR, "Data", "RQ2_Validation_Mechanisms.csv")
+RQ4_CSV = os.path.join(BASE_DIR, "Data", "Performance_Improvement_Stats.csv")
 
 def update_csvs_for_figures():
     print("=== UPDATING CSVS FOR FIGURES ===")

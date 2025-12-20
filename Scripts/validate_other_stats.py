@@ -4,8 +4,8 @@ import re
 import numpy as np
 
 # Paths
-BASE_DIR = "/Users/macbook/Library/CloudStorage/GoogleDrive-adnan.zulkarnain@ubhinus.ac.id/My Drive/S3 UM/LOGIC_Blueprint_Files/FINAL"
-CSV_PATH = os.path.join(BASE_DIR, "07_Synthesis/Tables/S5_Master_Extraction_Cleaned.csv")
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CSV_PATH = os.path.join(BASE_DIR, "Data", "S5_Master_Extraction_Cleaned.csv")
 
 def validate_stats():
     print("=== VALIDATING OTHER STATISTICS ===")
@@ -19,25 +19,18 @@ def validate_stats():
     print(f"Total Papers: {total}")
 
     # 1. Validation Quality Gap (E15)
-    # "Only 16.1% ... employ explicit validation accuracy metrics"
-    # "69.4% use other unspecified mechanisms"
-    # "14.5% rely on gradient similarity"
     
     print("\n[1] Validation Quality Gap (E15)")
     e15_counts = df['E15 - Quality_Metric'].fillna('Unspecified').astype(str).str.lower()
     
     val_acc_count = e15_counts[e15_counts.str.contains('validation accuracy|validation loss|val_acc|val_loss')].count()
     grad_sim_count = e15_counts[e15_counts.str.contains('gradient similarity|cosine similarity|euclidean distance')].count()
-    # Unspecified is the rest? Or explicit "unspecified"?
-    # The text says "69.4% use other unspecified mechanisms".
-    # Let's just print the raw counts of keywords.
     
     print(f"   - 'Validation Accuracy/Loss' mentions: {val_acc_count} ({val_acc_count/total*100:.1f}%)")
     print(f"   - 'Gradient/Cosine Similarity' mentions: {grad_sim_count} ({grad_sim_count/total*100:.1f}%)")
     
     # 2. Reproducibility Crisis (E38)
-    # "88.7% provide only partial validation"
-    # "None report comprehensive statistical validation"
+
     print("\n[2] Reproducibility (E38 - Statistical Significance)")
     e38_counts = df['E38 - Statistical_Significance'].fillna('Not reported').astype(str).str.lower()
     

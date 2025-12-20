@@ -3,8 +3,8 @@ import os
 import re
 
 # Paths
-BASE_DIR = "/Users/macbook/Library/CloudStorage/GoogleDrive-adnan.zulkarnain@ubhinus.ac.id/My Drive/S3 UM/LOGIC_Blueprint_Files/FINAL"
-CSV_PATH = os.path.join(BASE_DIR, "07_Synthesis/Tables/S5_Master_Extraction_Cleaned.csv")
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CSV_PATH = os.path.join(BASE_DIR, "Data", "S5_Master_Extraction_Cleaned.csv")
 
 def validate_intro():
     print("=== INTRODUCTION DATA VALIDATION (STRICT) ===")
@@ -45,8 +45,7 @@ def validate_intro():
             
         # Check for MNIST (Strict)
         # Must NOT be preceded by 'fashion', 'f', 'fe', 'e' (for EMNIST)
-        # Actually, simpler: check for 'mnist' as a whole word, 
-        # BUT we must ensure it's not part of 'fashion mnist' or 'femnist'
+
         
         # Strategy: Remove 'fashion mnist', 'f mnist', 'femnist', 'emnist' from the string first
         d_for_mnist = d_clean

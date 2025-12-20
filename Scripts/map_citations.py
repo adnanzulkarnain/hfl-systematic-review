@@ -2,9 +2,9 @@ import re
 import os
 
 # Paths
-BASE_DIR = "/Users/macbook/Library/CloudStorage/GoogleDrive-adnan.zulkarnain@ubhinus.ac.id/My Drive/S3 UM/LOGIC_Blueprint_Files/FINAL"
-BIB_PATH = os.path.join(BASE_DIR, "09_Publication/References.bib")
-INTRO_PATH = os.path.join(BASE_DIR, "09_Publication/01_Section_Introduction.md")
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BIB_PATH = os.path.join(BASE_DIR, "References.bib")
+INTRO_PATH = os.path.join(BASE_DIR, "01_Section_Introduction.md")
 
 def map_citations():
     print("=== CITATION MAPPING ===")
@@ -59,23 +59,12 @@ def map_citations():
             if r in bib_map:
                 new_refs.append(f"[{bib_map[r]}]")
             else:
-                # Keep original if not found, or change to [ref]?
-                # User said: "if indeed need ref but not in bib, write [ref]"
-                # But (McMahan2017) is a specific ref.
-                # If it's not in our HFL dataset, it's likely a general ref.
-                # I will leave general refs as [ref] if requested, or keep (NameYear) if it's a standard citation style.
-                # User instruction: "jika memang butuh referensi tetapi belum ada pada references.bib sebaiknya ditulis seperti ini [ref]"
-                # So if (McMahan2017) is not in bib, replace with [ref].
+                # If not in BibTeX, use generic placeholder
                 new_refs.append("[ref]")
                 
         return " ".join(new_refs)
 
-    # This regex is risky if it matches normal text in parens.
-    # Let's target specific known citations from the text first to be safe.
-    # Or use a pattern that looks like a citation key (Capital letter, letters, 4 digits).
-    
-    # Better approach: Iterate through the bib_map keys and replace them in the text.
-    # Then handle the remaining (NameYear) patterns.
+
     
     new_text = intro_text
     

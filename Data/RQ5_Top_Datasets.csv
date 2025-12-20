@@ -1,0 +1,13 @@
+Dataset,count
+MNIST,40
+CIFAR-10,39
+Fashion-MNIST,30
+CIFAR-100,7
+EMNIST,6
+SVHN,4
+FEMNIST,4
+Shakespeare,3
+GTSRB,2
+Cityscapes,2
+CamVid,2
+ImageNet,1

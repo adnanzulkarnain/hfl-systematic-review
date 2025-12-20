@@ -4,8 +4,8 @@ import os
 import pandas as pd
 
 # Paths
-BASE_DIR = "/Users/macbook/Library/CloudStorage/GoogleDrive-adnan.zulkarnain@ubhinus.ac.id/My Drive/S3 UM/LOGIC_Blueprint_Files/FINAL"
-FIGURES_DIR = os.path.join(BASE_DIR, "07_Synthesis/Figures")
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FIGURES_DIR = os.path.join(BASE_DIR, "Figures")
 
 os.makedirs(FIGURES_DIR, exist_ok=True)
 

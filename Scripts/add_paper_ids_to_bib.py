@@ -3,9 +3,9 @@ import re
 import os
 
 # Paths
-BASE_DIR = "/Users/macbook/Library/CloudStorage/GoogleDrive-adnan.zulkarnain@ubhinus.ac.id/My Drive/S3 UM/LOGIC_Blueprint_Files/FINAL"
-CSV_PATH = os.path.join(BASE_DIR, "07_Synthesis/Tables/S5_Master_Extraction_Cleaned.csv")
-BIB_PATH = os.path.join(BASE_DIR, "09_Publication/References.bib")
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CSV_PATH = os.path.join(BASE_DIR, "Data", "S5_Master_Extraction_Cleaned.csv")
+BIB_PATH = os.path.join(BASE_DIR, "References.bib")
 
 def normalize_title(title):
     if not isinstance(title, str):

@@ -3,8 +3,12 @@ import numpy as np
 import os
 
 # Paths
-s5_path = "/Users/macbook/Library/CloudStorage/GoogleDrive-adnan.zulkarnain@ubhinus.ac.id/My Drive/S3 UM/LOGIC_Blueprint_Files/FINAL/09_Publication/Supplementary_Materials/S5_Master_Extraction.csv"
-output_dir = "/Users/macbook/Library/CloudStorage/GoogleDrive-adnan.zulkarnain@ubhinus.ac.id/My Drive/S3 UM/LOGIC_Blueprint_Files/FINAL/09_Publication/Supplementary_Materials"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+s5_path = os.path.join(BASE_DIR, "Data", "S5_Master_Extraction_Cleaned.csv")
+output_dir = os.path.join(BASE_DIR, "Data", "Supplementary_Materials")
+
+if not os.path.exists(output_dir):
+    os.makedirs(output_dir)
 
 # Read S5
 df = pd.read_csv(s5_path)

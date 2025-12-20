@@ -1,7 +1,9 @@
 import re
 import collections
+import os
 
-bib_path = "/Users/macbook/Library/CloudStorage/GoogleDrive-adnan.zulkarnain@ubhinus.ac.id/My Drive/S3 UM/LOGIC_Blueprint_Files/FINAL/09_Publication/References.bib"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+bib_path = os.path.join(BASE_DIR, "References.bib")
 
 with open(bib_path, 'r') as f:
     content = f.read()
@@ -27,8 +29,7 @@ else:
 # Map Paper_ID to Key (handling duplicates)
 # We need to parse entry by entry to associate Paper_ID with Key
 entry_pattern = re.compile(r'@\w+\{([^,]+),(.*?)Paper_ID\s*=\s*\{([^}]+)\}', re.DOTALL)
-# This regex is a bit fragile if Paper_ID is not at the end or if there are nested braces.
-# Let's do a simpler line-by-line state machine parser.
+
 
 key_to_paper_id = {}
 paper_id_to_key = {}
